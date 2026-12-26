@@ -206,12 +206,25 @@ public class RoomDiscoveryService : IRoomDiscoveryService
 
         if (!string.IsNullOrWhiteSpace(keyword))
         {
+            var searchKeyword = keyword.ToLowerInvariant();
+
             query = query.Where(x =>
-                x.Title.Contains(keyword) ||
+                x.Title.ToLower().Contains(searchKeyword) ||
+
                 (x.Description != null &&
-                    x.Description.Contains(keyword)) ||
-                x.Property.PropertyName.Contains(keyword) ||
-                x.Property.AddressLine.Contains(keyword));
+                 x.Description.ToLower().Contains(searchKeyword)) ||
+
+                x.Property.PropertyName.ToLower()
+                    .Contains(searchKeyword) ||
+
+                x.Property.AddressLine.ToLower()
+                    .Contains(searchKeyword) ||
+
+                x.Property.Province.ProvinceName.ToLower()
+                    .Contains(searchKeyword) ||
+
+                x.Property.Ward.WardName.ToLower()
+                    .Contains(searchKeyword));
         }
 
         // ----------------------------------------------
