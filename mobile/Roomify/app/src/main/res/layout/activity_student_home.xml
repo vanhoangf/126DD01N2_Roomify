@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/studentHomeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/student_background"
+    tools:context=".ui.student.StudentHomeActivity"
+    tools:ignore="HardcodedText">
+    <include
+        android:id="@+id/studentHeader"
+        layout="@layout/view_student_header_command"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/studentHomeScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/student_screen_padding">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Chào mừng đến Roomify!"
+                android:textAppearance="@style/TextAppearance.Student.HomeGreeting" />
+            <!-- ROOM SCANNER -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSearch"
+                style="@style/Widget.Roomify.Student.Card.Energy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Large">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="01 / ROOM SCANNER"
+                        android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Khám phá phòng trọ"
+                        android:textAppearance="@style/TextAppearance.Student.HomeSection" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.Roomify.Student.Input.Hud"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            app:hintEnabled="false"
+                            app:startIconDrawable="@drawable/student_ic_search"
+                            app:startIconTint="@color/student_primary">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtHomeKeyword"
+                                style="@style/Widget.Roomify.Student.InputText.Hud"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="Tìm phòng, khu vực..."
+                                android:imeOptions="actionSearch"
+                                android:inputType="text"
+                                android:singleLine="true" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <ImageButton
+                            android:id="@+id/btnHomeSearch"
+                            style="@style/Widget.Roomify.Student.Header.Action"
+                            android:layout_marginStart="8dp"
+                            android:src="@drawable/student_ic_chevron_right"
+                            android:contentDescription="Tìm phòng" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!-- QUICK ACTIONS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuickMap"
+                    style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="2dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:text="Bản đồ"
+                    android:textSize="11sp"
+                    app:icon="@drawable/student_ic_map"
+                    app:iconGravity="textStart"
+                    app:iconPadding="4dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuickFilter"
+                    style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="2dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:text="Bộ lọc"
+                    android:textSize="11sp"
+                    app:icon="@drawable/student_ic_filter"
+                    app:iconGravity="textStart"
+                    app:iconPadding="4dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuickAppointments"
+                    style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="2dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:text="Lịch hẹn"
+                    android:textSize="11sp"
+                    app:icon="@drawable/student_ic_calendar"
+                    app:iconGravity="textStart"
+                    app:iconPadding="4dp" />
+            </LinearLayout>
+            <!-- SECTION HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <View
+                    android:layout_width="3dp"
+                    android:layout_height="18dp"
+                    android:background="@color/student_primary" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Phòng mới đăng"
+                    android:textAppearance="@style/TextAppearance.Student.HomeSection" />
+                <ImageButton
+                    android:id="@+id/btnRefreshRooms"
+                    style="@style/Widget.Roomify.Student.Header.Action"
+                    android:src="@drawable/student_ic_refresh"
+                    android:contentDescription="Làm mới danh sách" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSeeAllRooms"
+                    style="@style/Widget.Roomify.Student.Button.Hud"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="Xem tất cả"
+                    android:textSize="12sp"
+                    app:icon="@drawable/student_ic_chevron_right"
+                    app:iconPadding="2dp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tvConnectionWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.Student.Secondary"
+                android:textColor="@color/student_warning"
+                android:visibility="gone" />
+            <!-- Khung chờ tải theo bố cục carousel mới. -->
+            <LinearLayout
+                android:id="@+id/homeSkeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                android:importantForAccessibility="noHideDescendants">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="4"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:background="@color/student_surface">
+                    <View android:layout_width="match_parent" android:layout_height="144dp"
+                        android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="match_parent" android:layout_height="20dp"
+                        android:layout_marginTop="12dp" android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="140dp" android:layout_height="18dp"
+                        android:layout_marginTop="10dp" android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="match_parent" android:layout_height="14dp"
+                        android:layout_marginTop="8dp" android:background="@drawable/student_bg_skeleton" />
+                </LinearLayout>
+                <View android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_marginStart="12dp"
+                    android:background="@drawable/student_bg_skeleton" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRooms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"
+                android:clipToPadding="false"
+                android:overScrollMode="ifContentScrolls"
+                android:scrollbars="none"
+                tools:listitem="@layout/item_student_home_room" />
+            <include
+                android:id="@+id/studentSystemState"
+                layout="@layout/view_student_system_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <!-- KHÁM PHÁ KHU VỰC -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Khám phá khu vực"
+                android:textAppearance="@style/TextAppearance.Student.HomeSection" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnRoomMap"
+                style="@style/Widget.Roomify.Student.Card.Armor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:src="@drawable/student_ic_map"
+                        android:tint="@color/student_primary"
+                        android:importantForAccessibility="no" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Tìm phòng theo vị trí"
+                            android:textAppearance="@style/TextAppearance.Student.HomeRoomTitle" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Khám phá phòng trên bản đồ"
+                            android:textAppearance="@style/TextAppearance.Student.Secondary" />
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/student_ic_chevron_right"
+                        android:tint="@color/student_primary"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <include
+        android:id="@+id/studentNavigation"
+        layout="@layout/view_student_reactor_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="96dp" />
+</LinearLayout>

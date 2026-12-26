@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Nền Titanium Deep cho biểu tượng ứng dụng. -->
+    <solid android:color="@color/student_background" />
+
+</shape>

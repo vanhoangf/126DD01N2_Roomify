@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/propertiesRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background">
+
+    <LinearLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Quay lại"
+                android:padding="12dp"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/student_text_primary" />
+
+            <TextView
+                android:id="@+id/tvPropertiesTitle"
+                style="@style/TextAppearance.Landlord.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="KHU TRỌ CỦA BẠN" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPropertiesSubtitle"
+            style="@style/TextAppearance.Landlord.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="PROPERTY / LANDLORD CONTROL"
+            android:fontFamily="@font/student_chakra_semibold"
+            android:letterSpacing="0.12"
+            android:textSize="11sp"
+            android:textColor="@color/student_primary" />
+
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progressProperties"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/landlordNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvProperties"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="92dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/landlordNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer" />
+
+    <LinearLayout
+        android:id="@+id/emptyContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/landlordNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer">
+
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:contentDescription="Chưa có khu trọ"
+            android:src="@drawable/ic_landlord_property"
+            app:tint="@color/student_text_muted" />
+
+        <TextView
+            android:id="@+id/tvEmptyTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Chưa có khu trọ" />
+
+        <TextView
+            android:id="@+id/tvEmptyMessage"
+            style="@style/TextAppearance.Landlord.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Bạn chưa tạo khu trọ nào trên Roomify." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetryProperties"
+            style="@style/Widget.Roomify.Student.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Thử lại"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddProperty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        android:text="THÊM KHU TRỌ"
+        android:fontFamily="@font/student_chakra_semibold"
+        android:textColor="@color/student_text_on_primary"
+        app:backgroundTint="@color/student_primary"
+        app:iconTint="@color/student_text_on_primary"
+        android:visibility="gone"
+        app:icon="@drawable/ic_landlord_property"
+        app:layout_constraintBottom_toTopOf="@id/landlordNavigation"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Central Reactor dùng chung; ẩn khi màn hình dùng để chọn khu trọ cho Phòng trọ. -->
+    <include
+        android:id="@+id/landlordNavigation"
+        layout="@layout/view_landlord_reactor_navigation"
+        android:layout_width="0dp"
+        android:layout_height="96dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

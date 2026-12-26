@@ -1,0 +1,251 @@
+package com.roomify.app.ui.student
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.roomify.app.R
+import com.roomify.app.data.remote.api.NotificationApi
+import com.roomify.app.data.remote.common.ApiResult
+import com.roomify.app.data.remote.dto.notifications.NotificationResponse
+import com.roomify.app.data.remote.network.RetrofitClient
+import com.roomify.app.data.repository.NotificationRepository
+import com.roomify.app.databinding.ActivityNotificationsBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
+import kotlinx.coroutines.launch
+
+class NotificationsActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityNotificationsBinding
+
+    private lateinit var repository: NotificationRepository
+
+    private lateinit var adapter: NotificationsAdapter
+    private var openingNotification = false
+
+    // 01. Vòng đời và khởi tạo giao diện
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityNotificationsBinding.inflate(layoutInflater)
+
+        setContentView(binding.root)
+
+        setupInsets()
+        setupRepository()
+        setupRecyclerView()
+        setupListeners()
+
+        loadNotifications()
+    }
+
+    // Xử lý vùng hệ thống và bàn phím trên root, chỉ cộng inset một lần.
+    private fun setupInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.notificationsRoot) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+
+            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+
+            insets
+        }
+
+        ViewCompat.requestApplyInsets(binding.root)
+    }
+
+    private fun setupRepository() {
+        RetrofitClient.initialize(applicationContext)
+
+        repository =
+            NotificationRepository(
+                RetrofitClient.createService(NotificationApi::class.java)
+            )
+    }
+
+    private fun setupRecyclerView() {
+        adapter =
+            NotificationsAdapter {
+
+                handleNotification(it)
+            }
+
+        binding.rvNotifications.apply {
+
+            layoutManager =
+                LinearLayoutManager(
+                    this@NotificationsActivity
+                )
+
+            adapter = this@NotificationsActivity.adapter
+        }
+    }
+
+    private fun setupListeners() {
+        binding.btnBack
+            .setOnClickListener {
+                finish()
+            }
+
+        binding.btnRetry
+            .setOnClickListener {
+                loadNotifications()
+            }
+
+        binding.btnReadAll
+            .setOnClickListener {
+                markAllRead()
+            }
+    }
+
+    // Tải dữ liệu từ Repository bằng luồng nghiệp vụ hiện có.
+    private fun loadNotifications() {
+        binding.progress.isVisible = true
+
+        binding.rvNotifications.isVisible = false
+
+        binding.stateContainer.isVisible = false
+
+        lifecycleScope.launch {
+
+            when (
+                val result = repository.getNotifications()
+            ) {
+
+                is ApiResult.Success -> {
+
+                    val data = result.data
+
+                    val items = data?.items.orEmpty()
+
+                    binding.progress.isVisible = false
+
+                    adapter.submitList(items)
+
+                    val unread = data?.unreadCount ?: 0
+
+                    binding.tvUnreadCount.text =
+                        if (unread == 0) {
+                            "Không có thông báo chưa đọc"
+                        } else {
+                            "$unread thông báo chưa đọc"
+                        }
+
+                    binding.btnReadAll.isEnabled = unread > 0
+
+                    if (items.isEmpty()) {
+
+                        binding.stateContainer.isVisible = true
+
+                        binding.tvState.text = "Bạn chưa có thông báo nào."
+
+                        binding.btnRetry.isVisible = false
+
+                    } else {
+
+                        binding.rvNotifications.isVisible = true
+                    }
+                }
+
+                is ApiResult.Error -> {
+
+                    binding.progress.isVisible = false
+
+                    binding.stateContainer.isVisible = true
+
+                    binding.btnRetry.isVisible = true
+
+                    binding.tvState.text = result.exception.message
+                }
+
+                ApiResult.Loading ->
+                    Unit
+            }
+        }
+    }
+
+    private fun handleNotification(notification: NotificationResponse) {
+        if (openingNotification) return
+        if (notification.isRead) {
+
+            openRelatedScreen(notification)
+
+            return
+        }
+
+        openingNotification = true
+        lifecycleScope.launch {
+            try {
+            when (
+                val result = repository.markAsRead(notification.notificationId)
+            ) {
+
+                is ApiResult.Success -> {
+
+                    val updated = result.data
+                            ?: notification
+
+                    loadNotifications()
+
+                    openRelatedScreen(updated)
+                }
+
+                is ApiResult.Error -> {
+
+                    TitaniumFeedbackHelper.error(
+                        activity = this@NotificationsActivity,
+                        message = result.exception.message
+                    )
+                }
+
+                ApiResult.Loading ->
+                    Unit
+            }
+            } finally {
+                openingNotification = false
+            }
+        }
+    }
+
+    private fun openRelatedScreen(notification: NotificationResponse) {
+        StudentNotificationRouter.open(this, notification)
+    }
+
+    private fun markAllRead() {
+        binding.btnReadAll.isEnabled = false
+
+        lifecycleScope.launch {
+
+            when (
+                val result = repository.markAllAsRead()
+            ) {
+
+                is ApiResult.Success -> {
+
+                    TitaniumFeedbackHelper.success(
+                        activity = this@NotificationsActivity,
+                        message = "Đã đánh dấu tất cả là đã đọc."
+                    )
+
+                    loadNotifications()
+                }
+
+                is ApiResult.Error -> {
+
+                    binding.btnReadAll.isEnabled = true
+
+                    TitaniumFeedbackHelper.error(
+                        activity = this@NotificationsActivity,
+                        message = result.exception.message
+                    )
+                }
+
+                ApiResult.Loading ->
+                    Unit
+            }
+        }
+    }
+}

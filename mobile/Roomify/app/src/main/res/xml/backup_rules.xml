@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+
+    <!-- Không sao lưu token và thông tin phiên đăng nhập. -->
+    <exclude
+        domain="file"
+        path="datastore/roomify_session.preferences_pb" />
+
+</full-backup-content>
