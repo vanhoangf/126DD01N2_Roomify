@@ -520,16 +520,11 @@ class LandlordAddRoomActivity :
             return
         }
 
-        if (
-            rent == null ||
-            rent < BigDecimal.ZERO
-        ) {
-
+        if (rent == null || rent <= BigDecimal.ZERO) {
             binding.tilRentPrice.error =
-                "Vui lòng nhập giá thuê hợp lệ."
+                "Giá thuê phải lớn hơn 0."
 
             binding.edtRentPrice.requestFocus()
-
             return
         }
 

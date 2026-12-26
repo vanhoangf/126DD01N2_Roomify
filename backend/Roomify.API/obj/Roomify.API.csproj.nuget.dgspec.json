@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Workspage\\126\\Roomify_AppHoTroTimKiemVaThuePhongTro\\backend\\Roomify.API\\Roomify.API.csproj": {}
+    "D:\\126DD01N2_Roomify\\backend\\Roomify.API\\Roomify.API.csproj": {}
   },
   "projects": {
-    "D:\\Workspage\\126\\Roomify_AppHoTroTimKiemVaThuePhongTro\\backend\\Roomify.API\\Roomify.API.csproj": {
+    "D:\\126DD01N2_Roomify\\backend\\Roomify.API\\Roomify.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Workspage\\126\\Roomify_AppHoTroTimKiemVaThuePhongTro\\backend\\Roomify.API\\Roomify.API.csproj",
+        "projectUniqueName": "D:\\126DD01N2_Roomify\\backend\\Roomify.API\\Roomify.API.csproj",
         "projectName": "Roomify.API",
-        "projectPath": "D:\\Workspage\\126\\Roomify_AppHoTroTimKiemVaThuePhongTro\\backend\\Roomify.API\\Roomify.API.csproj",
-        "packagesPath": "C:\\Users\\qnhat\\.nuget\\packages\\",
-        "outputPath": "D:\\Workspage\\126\\Roomify_AppHoTroTimKiemVaThuePhongTro\\backend\\Roomify.API\\obj\\",
+        "projectPath": "D:\\126DD01N2_Roomify\\backend\\Roomify.API\\Roomify.API.csproj",
+        "packagesPath": "C:\\Users\\PC\\.nuget\\packages\\",
+        "outputPath": "D:\\126DD01N2_Roomify\\backend\\Roomify.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\qnhat\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -112,7 +112,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100-rc.3.26522.148/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
